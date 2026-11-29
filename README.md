@@ -9,4 +9,4 @@ Formats: vector3, vector4, vector3 with ground Z, raw x/y/z(/h), Lua table, JSON
 2. Add `ensure rex-coords` to server.cfg (after rsg-core and ox_lib).
 3. Change the command, permission or decimal places in `config.lua` if you want.
 
-Support: https://buymeacoffee.com/rexshack
+Support: https://rexshack.tebex.store
