@@ -5,13 +5,13 @@ lua54 'yes'
 
 author 'RexShackGaming'
 description 'rex-coords - admin coordinate copy tool for RSG Framework'
-version '3.0.0'
+version '3.2.0'
 
-shared_scripts { '@ox_lib/init.lua', 'shared/config.lua' }
-client_script 'client/client.lua'
+shared_scripts { '@rsg-core/shared/locale.lua', 'shared/config.lua' }
+client_scripts { 'client/client.lua', 'client/aim.lua', 'client/teleport.lua' }
 server_scripts { 'server/server.lua', 'server/versionchecker.lua' }
 
 ui_page 'html/index.html'
 files { 'html/index.html', 'html/style.css', 'html/script.js', 'locales/*.json' }
 
-dependencies { 'rsg-core', 'ox_lib' }
+dependency 'rsg-core'

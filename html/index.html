@@ -11,20 +11,74 @@
 <div id="app" class="hidden">
   <div class="panel">
     <div class="header">
-      <button class="circle-btn" id="refreshBtn" >&#8635;</button>
+      <button class="circle-btn" type="button" id="refreshBtn">&#8635;</button>
       <div class="titles">
-        <div class="title" id="t_title"></div>
-        <div class="subtitle" id="t_subtitle"></div>
+        <div class="title" data-i18n="cl_title"></div>
+        <div class="subtitle" data-i18n="cl_subtitle"></div>
       </div>
-      <button class="circle-btn" id="closeBtn" >&#10005;</button>
+      <button class="circle-btn" type="button" id="closeBtn">&#10005;</button>
     </div>
     <div class="divider"><span>&#10022;</span></div>
-    <div id="rows"></div>
-    <div class="footer-hint" id="t_hint"></div>
+
+    <div class="tabs">
+      <button type="button" class="tab active" data-tab="position" data-i18n="cl_tab_position"></button>
+      <button type="button" class="tab" data-tab="saved"><span data-i18n="cl_tab_saved"></span> <span id="savedCount"></span></button>
+    </div>
+
+    <div class="toolbar">
+      <button type="button" class="wood-btn" id="liveBtn"><kbd>L</kbd><span data-i18n="cl_btn_live"></span></button>
+      <button type="button" class="wood-btn" id="aimBtn"><kbd>A</kbd><span data-i18n="cl_btn_aim"></span></button>
+      <button type="button" class="wood-btn" id="saveBtn"><kbd>S</kbd><span data-i18n="cl_btn_save"></span></button>
+      <button type="button" class="wood-btn" id="zBtn"><kbd>Z</kbd><span id="zLabel"></span></button>
+    </div>
+
+    <div id="liveBar" class="notice hidden"></div>
+    <div id="warning" class="notice warn hidden"></div>
+
+    <div id="nameBar" class="field-row hidden">
+      <input id="nameInput" type="text" maxlength="40" autocomplete="off" spellcheck="false">
+      <button type="button" class="wood-btn" id="nameOk" data-i18n="cl_confirm"></button>
+      <button type="button" class="wood-btn muted" id="nameCancel" data-i18n="cl_cancel"></button>
+    </div>
+
+    <div id="positionView" class="view">
+      <div id="aimInfo" class="hidden">
+        <div class="field-row">
+          <span class="source" data-i18n="cl_source_aim"></span>
+          <button type="button" class="wood-btn" id="originBtn"></button>
+          <button type="button" class="wood-btn muted" id="selfBtn" data-i18n="cl_back_self"></button>
+        </div>
+        <div id="entityCard" class="hidden"></div>
+      </div>
+      <div id="rows" class="list"></div>
+    </div>
+
+    <div id="savedView" class="view hidden">
+      <div id="savedList" class="list"></div>
+      <div class="field-row actions">
+        <button type="button" class="wood-btn" id="copyAllBtn" data-i18n="cl_copy_all"></button>
+        <button type="button" class="wood-btn muted" id="clearBtn" data-i18n="cl_clear_all"></button>
+      </div>
+    </div>
+
+    <div id="teleportBar" class="field-row hidden">
+      <input id="tpInput" type="text" autocomplete="off" spellcheck="false">
+      <button type="button" class="wood-btn" id="tpBtn" data-i18n="cl_tp_button"></button>
+    </div>
+    <div class="footer-hint" data-i18n="cl_hint"></div>
   </div>
-  <textarea id="clip" aria-hidden="true"></textarea>
-  <div id="toasts"></div>
 </div>
+
+<div id="aimHud" class="hidden">
+  <div class="hud-title" data-i18n="cl_aim_title"></div>
+  <div id="aimPoint" class="hud-value"></div>
+  <div id="aimEntity" class="hud-value"></div>
+  <div class="footer-hint" data-i18n="cl_aim_hint"></div>
+</div>
+
+<!-- outside #app so quick copy works while the window is closed -->
+<textarea id="clip" aria-hidden="true" tabindex="-1" readonly></textarea>
+<div id="toasts"></div>
 <script src="script.js"></script>
 </body>
 </html>
